@@ -1,17 +1,18 @@
 # Scheme Interface
 
-- [`extern` syntax](#extern)
+- [Importing external Scheme variables](#extern)
 - [Inline Scheme](#inlinesz)
     - [inline blocks](#inline-block)
     - [inline expressions](#inline-expression)
 
 ---
 <a name="extern"/>
+
 ## Import external Scheme objects
 1. <code>**extern** *Identifier* **::** *Type*</code>
 2. <code>**extern** *ExtIdentifier* **as** *IntIdentifier* **::** *Type*</code>
-3. <code>**extern** *Identifier***(***ArgumentType***,** *...***) ->** *ReturnType***,** *...*</code>
-4. <code>**extern** *ExtIdentifier* **as** *IntIdentifier***(***ArgumentType***,** *...***) ->** *ReturnType***,** *...*
+3. <code>**extern** *Identifier* **(** *ArgumentType* **,** *...* **) ->** *ReturnType* **,** *...*</code>
+4. <code>**extern** *ExtIdentifier* **as** *IntIdentifier* **(** *ArgumentType* **,** *...* **) ->** *ReturnType* **,** *...*
 
 
 | # | Description                                                                                                                                                                                                                                                                                                                |
@@ -25,9 +26,11 @@ All of the listed forms can be used at any level of scope. I.e. it is possible t
 
 ---
 <a name="inlines"/>
+
 ## Inline Scheme
 
 <a name="inline-block"/>
+
 ### Inline Block
 Blocks of native Scheme code can be put directly into the OSL sources.
 ```osl
@@ -43,10 +46,12 @@ The Scheme code listed in such block will be copied verbatim into the heading of
 Inline blocks are only alowed at the top-level scope.
 
 <a name="inline-expression"/>
+
 ### Inline Expression
 
 <code>**scm {** *...SchemeExpression...* **}**
 
 Inline given expression verbatim into the output code. Allows everything one can't do using the [`extern`](#extern) syntax. In fact, all `extern`s are implemented as syntactic sugar over such inline expressions.
 
-If you need to interact with OSL variables from inside the inline Scheme, just wrap you operation into a `lambda` and imediately call it, e.g.: `scm { (`&lambda;` (x y) (eq? x y)) }(this, somethingElse)`.
+If you need to interact with OSL variables from inside the inline Scheme, just wrap you operation into a `lambda` and imediately call it, e.g.:  
+<code>scm { (&lambda; (x y) (eq? x y)) }(this, somethingElse)</code>``````
